@@ -1,0 +1,13 @@
+## Ruby GRPC Client
+
+### Prerequisite
+
+Install: 
+
+`gem install grpc`
+
+`gem install grpc-tools`
+
+Generate the client by running:
+
+`grpc_tools_ruby_protoc --ruby_out=lib --grpc_out=clients/ruby ./event_relay.proto`
