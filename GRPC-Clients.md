@@ -10,4 +10,4 @@ Install:
 
 Generate the client by running in the root directory:
 
-`grpc_tools_ruby_protoc --ruby_out=lib --grpc_out=clients/ruby ./event_relay.proto`
+`grpc_tools_ruby_protoc --ruby_out=clients/ruby --grpc_out=clients/ruby ./event_relay.proto`
