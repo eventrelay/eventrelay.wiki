@@ -1,0 +1,2 @@
+Events are stored in a per topic table in the Postgres database. EventRelay at its core is about moving events from one place to another. Whether that is from the API to storage in the database in the case of durable events, from the API to a websocket consumer for durable and non-durable events, or from a source via an ingestor to a consumer via the API. Events are the foundational concept in EventRealy.
+
