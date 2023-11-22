@@ -141,6 +141,8 @@ grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay
 
 ### Create JWT token
 
+Creates a JWT for the API Key used in the request that is required to be used for authentication with websockets.
+
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}"  -plaintext -proto event_relay.proto -d '{"expiration": 1732302096}' localhost:50051 eventrelay.JWT.CreateJWT
 ```
