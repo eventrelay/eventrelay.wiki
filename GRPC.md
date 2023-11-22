@@ -17,7 +17,7 @@ Load test the publish event:
 ghz --rps 10000 --total 20000 --insecure --proto event_relay.proto --call eventrelay.Events.PublishEvents -d '{"topic": "users", "events": [{"name": "user.created", "data": "{\"first_name\": \"Thomas\"}", "source": "grpc", "context": {"ip_address": "127.0.0.1"}}]}'  localhost:50051
 ```
 
-Get a list of topics:
+### Get a list of topics:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto localhost:50051 eventrelay.Topics.ListTopics
@@ -36,43 +36,43 @@ Response:
 }
 ```
 
-Create a topic:
+### Create a topic:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"name": "metrics"}' localhost:50051 eventrelay.Topics.CreateTopic
 ```
 
-Delete a topic:
+### Delete a topic:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"id": ""}' localhost:50051 eventrelay.Topics.DeleteTopic
 ```
 
-Publish an event:
+### Publish an event:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "users", "events": [{"name": "user.created", "data": "{\"first_name\": \"Thomas\"}", "source": "grpc", "context": {"ip_address": "127.0.0.1"}}]}' localhost:50051 eventrelay.Events.PublishEvents
 ```
 
-Publish an event without a topic to trigger dead letter:
+### Publish an event without a topic to trigger dead letter:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"durable": true, "events": [{"name": "user.updated2", "data": "{\"first_name\": \"Bob\"}", "source": "grpc", "group_key": "testgroup", "reference_key": "testref", "trace_key": "testtrace", "context": {"ip_address": "127.0.0.1"}}]}' localhost:50051 eventrelay.Events.PublishEvents
 ```
 
-Pull Events:
+### Pull Events:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "users", "offset": 0, "batch_size": 10}' localhost:50051 eventrelay.Events.PullEvents
 ```
 
-Pull Events (w/ filter and cast_as):
+### Pull Events (w/ filter and cast_as):
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "carts", "offset": 0, "batch_size": 10, "filters": [{"field_path": "data.cart.total", "comparison": ">", "value": "10", "cast_as": "INTEGER"}]}' localhost:50051 eventrelay.Events.PullEvents
 ```
 
-Pull Queued Events (useful for worker queues):
+### Pull Queued Events (useful for worker queues):
 
 Once an event has been pulled through the API for a subscription it will be locked and can't be pulled again until it is unlocked. Only one pull queued events request per subscription is will be processed at a time. If you make multiple simultaneous requests they will be queued and fulfilled in the order they were received to ensure the locking mechanism functions as expected. 
 
@@ -80,65 +80,66 @@ Once an event has been pulled through the API for a subscription it will be lock
 grpcurl -H "Authorization: Bearer {api_key_token}"  -plaintext -proto event_relay.proto -d '{"subscription_id": "cf3f165d-1c05-45e5-813b-e527a7582d9d", "batch_size": 10}' localhost:50051 eventrelay.Events.PullQueuedEvents
 ```
 
-Create a subscription:
+### Create a subscription:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"subscription": {"name": "events4life", "topic_name": "users", "topic_identifier": "123", "config": {"endpoint_url": "https://example.com/webhooks/users"}, "push": true, "subscription_type": "websocket"}}' localhost:50051 eventrelay.Subscriptions.CreateSubscription
 ```
 
 ```
-grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"subscription": {"name": "events4life", "topic_name": "users", "config": {}, "push": true, "subscription_type": "websocket"}}' localhost:50051 eventrelay.Subscriptions.CreateSubscription
+### grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"subscription": {"name": "events4life", "topic_name": "users", "config": {}, "push": true, "subscription_type": "websocket"}}' localhost:50051 eventrelay.Subscriptions.CreateSubscription
 ```
 
-List Subscriptions (w/ auth):
+### List Subscriptions (w/ auth):
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"page": 1, "pageSize": 100}' --rpc-header "Authorization: Bearer VWgwZFVZVVZDUnp4RjE1TDZqV21DWlQyMl9wVnBmZkZkb190ckotXzhWOjY4RmdvV2R3WGRqY3NPRnNWTGw2LUgtZzlUaW45SVRuejNVdWVlWXRtOVp0QVBZN3picVhETWE4NFUxWlVsQkg=" localhost:50051 eventrelay.Subscriptions.ListSubscriptions
 ```
 
-Create webhook subscription:
+### Create webhook subscription:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"subscription": {"name": "events4life_webhook", "topic_name": "users", "config": {"endpoint_url": "http://localhost:5006/webhook"}, "push": true, "subscription_type": "webhook"}}' localhost:50051 eventrelay.Subscriptions.CreateSubscription
 ```
 
-Delete a subscription:
+### Delete a subscription:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"id": "93132ce1-7e76-4439-956b-6001a1d43c32"}' localhost:50051 eventrelay.Subscriptions.DeleteSubscription
 ```
 
-List subscriptions:
+### List subscriptions:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"page": 1, "page_size": 100}' localhost:50051 eventrelay.Subscriptions.ListSubscriptions
 ```
 
-Create ApiKey:
+### Create ApiKey:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"type": "consumer"}' localhost:50051
 eventrelay.ApiKeys.CreateApiKey
 ```
 
-Get a metric value:
+### Get a metric value:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"id": "9d9807e5-7925-4c9e-805a-6e1aea59adc0"}' localhost:50051 eventrelay.Metrics.GetMetricValue
 ```
 
-List metrics value:
+### List metrics value:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "metrics"}' localhost:50051 eventrelay.Metrics.ListMetrics
 ```
 
-Create a metric value:
+### Create a metric value:
 
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"metric": {"name": "Count of metrics", "filters": [{"field_path": "data.cart.total", "comparison": "greater_than", "value": "10", "cast_as": "INTEGER"}], "field_path": "group_key", "type": "COUNT", "topic_name": "metrics"}}' localhost:50051 eventrelay.Metrics.CreateMetric
 ```
 
+### Create JWT token:
 
 
 ## Ruby GRPC Client
