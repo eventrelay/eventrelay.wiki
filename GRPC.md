@@ -68,6 +68,8 @@ grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay
 
 Pull Queued Events (useful for worker queues):
 
+Once an event has been pulled through the API for a subscription it will be locked and can't be pulled again until it is unlocked. Only one pull queued events request per subscription is will be processed at a time. If you make multiple simultaneous requests they will be queued and fulfilled in the order they were received to ensure the locking mechanism functions as expected. 
+
 ```
 grpcurl -H "Authorization: Bearer {api_key_token}"  -plaintext -proto event_relay.proto -d '{"subscription_id": "cf3f165d-1c05-45e5-813b-e527a7582d9d", "batch_size": 10}' localhost:50051 eventrelay.Events.PullQueuedEvents
 ```
