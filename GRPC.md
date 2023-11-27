@@ -54,6 +54,14 @@ grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "users", "events": [{"name": "user.created", "data": "{\"first_name\": \"Thomas\"}", "source": "grpc", "context": {"ip_address": "127.0.0.1"}}]}' localhost:50051 eventrelay.Events.PublishEvents
 ```
 
+### Publish a non-durable event
+
+By default events are durable, which means we persist them to the database, but you can override this by passing `"durable": false`.
+
+```
+grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "users", "durable": false, "events": [{"name": "user.created", "data": "{\"first_name\": \"Thomas\"}", "source": "grpc", "context": {"ip_address": "127.0.0.1"}}]}' localhost:50051 eventrelay.Events.PublishEvents
+```
+
 ### Publish an event without a topic to trigger dead letter
 
 ```
