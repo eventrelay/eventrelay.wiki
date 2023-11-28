@@ -7,15 +7,17 @@ There are tree types of API keys: admin, producer and consumer.
 
 Read more about [authentication and authorization](https://github.com/eventrelay/eventrelay/wiki/Authentication-and-Authroization)
 
-### Load Testing
+## Load Testing
 
 Install [ghz](https://ghz.sh/docs/install)
 
-Load test the publish event:
+### Load test the publish event:
 
 ```
 ghz --rps 10000 --total 20000 --insecure --proto event_relay.proto --call eventrelay.Events.PublishEvents -d '{"topic": "users", "events": [{"name": "user.created", "data": "{\"first_name\": \"Thomas\"}", "source": "grpc", "context": {"ip_address": "127.0.0.1"}}]}'  localhost:50051
 ```
+
+## Examples for `grpcurl`
 
 ### Get a list of topics
 
