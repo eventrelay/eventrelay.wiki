@@ -1,5 +1,19 @@
 ## Bare Metal
 
+### Prerequisites
+
+#### Postgres
+
+Install on Mac | Install on Windows | Install Linux
+
+#### Redis
+
+Install 
+
+### Optional installs
+
+[grpcurl](https://github.com/fullstorydev/grpcurl) - A curl-like cli tool to make GRPC requests to a GRPC API
+
 To start the server:
 
 - Install dependencies with `mix deps.get`
