@@ -1,18 +1,20 @@
 ## Bare Metal
 
-### Prerequisites
+### Prerequisite Installs
 
 #### Postgres
 
-Install on Mac | Install on Windows | Install Linux
+[Install on Mac](https://www.postgresql.org/download/macosx/) | [Install on Windows](https://www.postgresql.org/download/windows/) | [Install Linux](https://www.postgresql.org/download/linux/ubuntu/)
+
+EventRelay expects a `postgres` user with the password of `postgres` running on `localhost`. This user should have the privileges to create databases. The instructions below will end up with you creating a development database names `event_relay_dev`.
 
 #### Redis
 
-Install 
+[Install on Mac](https://redis.io/docs/install/install-redis/install-redis-on-mac-os/) | [Install on Windows](https://redis.io/docs/install/install-redis/install-redis-on-windows/) | [Install on Linux](https://redis.io/docs/install/install-redis/install-redis-on-linux/)
 
 ### Optional installs
 
-[grpcurl](https://github.com/fullstorydev/grpcurl) - A curl-like cli tool to make GRPC requests to a GRPC API
+[grpcurl](https://github.com/fullstorydev/grpcurl) - A curl-like cli tool to make GRPC requests to a GRPC API ([examples](https://github.com/eventrelay/eventrelay/wiki/GRPC#get-a-list-of-topics))
 
 To start the server:
 
