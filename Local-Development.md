@@ -14,7 +14,7 @@ EventRelay expects a `postgres` user with the password of `postgres` running on 
 
 ### Optional installs
 
-[grpcurl](https://github.com/fullstorydev/grpcurl) - A curl-like cli tool to make GRPC requests to a GRPC API ([examples](https://github.com/eventrelay/eventrelay/wiki/GRPC#get-a-list-of-topics))
+[grpcurl](https://github.com/fullstorydev/grpcurl) - A curl-like cli tool to make GRPC requests to a GRPC API ([🚀 examples](https://github.com/eventrelay/eventrelay/wiki/GRPC#get-a-list-of-topics))
 
 To start the server:
 
