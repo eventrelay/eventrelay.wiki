@@ -1,8 +1,3 @@
-Welcome to the EventRelay wiki!
+Welcome to the EventRelay Wiki!
 
-### Initial Languages to Target
-- Ruby
-- PHP
-- Python
-
-We will write libraries and examples in these languages first.
+A good place to start is our [Getting Started](https://github.com/eventrelay/eventrelay/wiki/Getting-Started) guide.
