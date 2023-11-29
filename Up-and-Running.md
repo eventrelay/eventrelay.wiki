@@ -12,11 +12,15 @@ password: `password123!@`
 
 Go to [API Keys](http://localhost:9000//api_keys) and click on the admin API Key. You will see a token value on the show view for that API Key. This token can be used to interact with all of the GRPC API.
 
+This guide requires that you installed `[grpcurl](https://github.com/eventrelay/eventrelay/wiki/Local-Development#optional-installs)` as part of the optional installs in the local development setup guide.
+
 ## Make your first GRPC API query:
 
 Lets retrieve a list of topics that have already been seeded to your database:
 
-`grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto localhost:50051 eventrelay.Topics.ListTopics`
+```
+grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto localhost:50051 eventrelay.Topics.ListTopics
+```
 
 On a freshly seeded database you should have at least a users topic:
 
