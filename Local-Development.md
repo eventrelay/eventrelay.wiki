@@ -66,7 +66,13 @@ To start the server:
 - Create and migrate your database with `mix ecto.setup`
 - Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
 
-Now you can visit [`localhost:9000`](http://localhost:9000) from your browser.
+Now you can visit [`http://localhost:9000/users/log_in`](http://localhost:9000/users/log_in) from your browser.
+
+The seeded initial user in the database is:
+
+email: `user@example.com`
+password: `password123!@`
+
 
 ## Docker Compose
 
