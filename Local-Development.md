@@ -1,5 +1,7 @@
 ## Bare Metal
 
+Clone the repo `git clone git@github.com:eventrelay/eventrelay.git`
+
 ### Prerequisite Installs
 
 #### Postgres
