@@ -1,7 +1,5 @@
 ## Bare Metal
 
-Clone the repo `git clone git@github.com:eventrelay/eventrelay.git` and `cd eventrelay` into the root of the repo.
-
 ### Prerequisite Installs
 
 #### Postgres
@@ -59,6 +57,8 @@ Install Node
 [grpcurl](https://github.com/fullstorydev/grpcurl) - A curl-like cli tool to make GRPC requests to a GRPC API ([🚀 examples](https://github.com/eventrelay/eventrelay/wiki/GRPC#get-a-list-of-topics))
 
 [ghz](https://ghz.sh/docs/install) - load testing cli tool for GRPC APIs
+
+Clone the repo `git clone git@github.com:eventrelay/eventrelay.git` and `cd eventrelay` into the root of the repo.
 
 To start the server:
 
