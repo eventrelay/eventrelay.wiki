@@ -71,6 +71,7 @@ Now you can visit [`http://localhost:9000/users/log_in`](http://localhost:9000/u
 The seeded initial user in the database is:
 
 email: `user@example.com`
+
 password: `password123!@`
 
 
