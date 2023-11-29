@@ -12,6 +12,35 @@ EventRelay expects a `postgres` user with the password of `postgres` running on 
 
 [Install on Mac](https://redis.io/docs/install/install-redis/install-redis-on-mac-os/) | [Install on Windows](https://redis.io/docs/install/install-redis/install-redis-on-windows/) | [Install on Linux](https://redis.io/docs/install/install-redis/install-redis-on-linux/)
 
+#### Languages
+
+You can install the programming languages any way you prefer but we recommend [asdf](https://asdf-vm.com/guide/getting-started.html). 
+
+The simplest way to install `asdf` is to use the git method: 
+
+```
+git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.13.1
+```
+
+[Elixir](https://github.com/asdf-vm/asdf-elixir)
+
+Add the Elixir plugin
+
+`asdf plugin add elixir`
+
+Install Elixir
+
+`asdf install elixir 1.15.4-otp-26`
+
+Set it as the local version of Elixir
+
+`asdf local elixir 1.15.4-otp-26`
+
+[Erlang](https://github.com/asdf-vm/asdf-erlang)
+
+
+[Node](https://github.com/asdf-vm/asdf-nodejs)
+
 ### Optional installs
 
 [grpcurl](https://github.com/fullstorydev/grpcurl) - A curl-like cli tool to make GRPC requests to a GRPC API ([🚀 examples](https://github.com/eventrelay/eventrelay/wiki/GRPC#get-a-list-of-topics))
