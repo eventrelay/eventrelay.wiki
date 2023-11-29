@@ -66,14 +66,7 @@ To start the server:
 - Create and migrate your database with `mix ecto.setup`
 - Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
 
-Now you can visit [`http://localhost:9000/users/log_in`](http://localhost:9000/users/log_in) from your browser.
-
-The seeded initial user in the database is:
-
-email: `user@example.com`
-
-password: `password123!@`
-
+Checkout the [Up and Running](https://github.com/eventrelay/eventrelay/wiki/Up-and-Running) guide to start using EventRelay.
 
 ## Docker Compose
 
