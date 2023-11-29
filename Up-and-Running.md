@@ -33,7 +33,9 @@ On a freshly seeded database you should have at least a users topic:
 
 Lets publish our first event to EventRelay:
 
-`grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "users", "durable": true, "events": [{"name": "user.created", "data": "{\"first_name\": \"Thomas\", \"last_name\": \"Brewer\", \"twitter_url\": \"https://twitter.com/th3mus1cman\"}", "source": "MyCoolApp", "context": {"ip_address": "127.0.0.1"}}]}' localhost:50051 eventrelay.Events.PublishEvents`
+```
+grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "users", "durable": true, "events": [{"name": "user.created", "data": "{\"first_name\": \"Thomas\", \"last_name\": \"Brewer\", \"twitter_url\": \"https://twitter.com/th3mus1cman\"}", "source": "MyCoolApp", "context": {"ip_address": "127.0.0.1"}}]}' localhost:50051 eventrelay.Events.PublishEvents
+```
 
 🎉 You published your first event to EventRelay! Hopefully it is the beginning of a great lifelong friendship. 😃
 
