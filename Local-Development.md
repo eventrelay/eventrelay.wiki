@@ -32,14 +32,25 @@ Install Elixir
 
 `asdf install elixir 1.15.4-otp-26`
 
-Set it as the local version of Elixir
-
-`asdf local elixir 1.15.4-otp-26`
-
 [Erlang](https://github.com/asdf-vm/asdf-erlang)
 
+Add the Erlang plugin
+
+`asdf plugin add erlang`
+
+Install Erlang
+
+`asdf install erlang 26.0.2`
 
 [Node](https://github.com/asdf-vm/asdf-nodejs)
+
+Add the Node plugin
+
+`asdf plugin add nodejs`
+
+Install Node
+
+`asdf install nodejs 18.17.1`
 
 ### Optional installs
 
