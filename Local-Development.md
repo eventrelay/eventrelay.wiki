@@ -1,3 +1,53 @@
+## Docker Compose
+
+### Prerequisite Installs
+
+#### Docker
+
+You will need [docker](https://docs.docker.com/engine/install/) installed.
+
+#### Docker Compose
+
+You will also need [docker compose](https://docs.docker.com/compose/install/) installed.
+
+### Optional installs (but highly recommended)
+
+[just](https://github.com/casey/just#installation) - like make but in Rust
+
+To start the server:
+
+- Create and migrate your database with `just run mix ecto.setup`
+- Start the server with `just up`
+
+All mix commands can be run by prefixing them with `just run`.
+
+Examples:
+
+- `just run mix test` or `just test` or `just t`
+- `just run mix compile` or `just compile` or `just co` 
+- `just run mix format` or `just format` or `just f`
+- `just run mix ecto.gen.migration`
+
+Other useful `just` commands:
+
+- `just up` - start the servers
+- `just down` - stop the servers
+- `just restart` - stop and start the servers
+- `just logs` or `just l` - to tail the logs
+
+You can get a list of all the `just` commands by simply running `just` in your terminal.
+
+If you did not install `just` then you will need to run all your commands the standard docker compose way.
+
+- `docker compose up -d` - to run the servers
+- `docker compose down` - to stop the servers
+- `docker compose logs -f` - to tail the logs
+- `docker compose --rm event_relay mix test` - to run the tests
+- and so on...
+
+Checkout the [Up and Running](https://github.com/eventrelay/eventrelay/wiki/Up-and-Running) guide to start using EventRelay.
+
+
 ## Bare Metal
 
 ### Prerequisite Installs
@@ -75,6 +125,5 @@ To start the server:
 
 Checkout the [Up and Running](https://github.com/eventrelay/eventrelay/wiki/Up-and-Running) guide to start using EventRelay.
 
-## Docker Compose
 
-coming soon...
+
