@@ -22,9 +22,9 @@ All mix commands can be run by prefixing them with `just run`.
 
 Examples:
 
-- `just run mix test` or `just test` or `just t`
-- `just run mix compile` or `just compile` or `just co` 
-- `just run mix format` or `just format` or `just f`
+- `just run mix test` 
+- `just run mix compile` 
+- `just run mix format`
 - `just run mix ecto.gen.migration`
 
 Other useful `just` commands:
@@ -33,6 +33,8 @@ Other useful `just` commands:
 - `just down` - stop the servers
 - `just restart` - stop and start the servers
 - `just logs` or `just l` - to tail the logs
+- `just test` or `just t` - to run the tests
+- `just format` or `just f` - to run the formatter
 
 You can get a list of all the `just` commands by simply running `just` in your terminal.
 
