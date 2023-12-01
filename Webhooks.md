@@ -12,5 +12,5 @@ Each webhook request that EventRelay sends includes a `X-Event-Relay-Signature` 
 This is how it is created in Elixir:
 
 ```Elixir
- :crypto.mac(:hmac, :sha256, subscription_signing_secret, body) |> Base.encode64()
+ :crypto.mac(:hmac, :sha256, subscription_signing_secret, webhook_request_body) |> Base.encode64()
 ```
