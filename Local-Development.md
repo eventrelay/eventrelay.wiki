@@ -64,7 +64,7 @@ You will need to set the following ENV vars in your shell:
 
 ```
 export ER_DATABASE_URL="postgres://postgres@localhost:5432/event_relay_dev"
-export ER_REDIS_HOST="localhost"
+export ER_REDIS_URL="redis://localhost:6379"
 ```
 
 To start the server:
