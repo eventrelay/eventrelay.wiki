@@ -1,3 +1,7 @@
+## Getting Started
+
+If you have not already setup EventRelay locally use the [Getting Started](https://github.com/eventrelay/eventrelay/wiki/Getting-Started) guide to do that.
+
 ## Login
 
 Once you have [setup](https://github.com/eventrelay/eventrelay/wiki/Local-Development) EventRelay locally you can visit [`http://localhost:9000/users/log_in`](http://localhost:9000/users/log_in) from your browser.
