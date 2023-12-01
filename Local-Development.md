@@ -60,6 +60,13 @@ Install Node
 
 Clone the repo `git clone git@github.com:eventrelay/eventrelay.git` and `cd eventrelay` into the root of the repo.
 
+You will need to set the following ENV vars in your shell:
+
+```
+export ER_DATABASE_URL="postgres://postgres@localhost:5432/event_relay_dev"
+export ER_REDIS_HOST="localhost"
+```
+
 To start the server:
 
 - Install dependencies with `mix deps.get`
