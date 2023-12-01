@@ -14,10 +14,9 @@ You will also need [docker compose](https://docs.docker.com/compose/install/) in
 
 [just](https://github.com/casey/just#installation) - like make but in Rust
 
-To start the server:
+If it is you first time running EventRelay you will need to create and migrate your database with `just run mix ecto.setup`
 
-- Create and migrate your database with `just run mix ecto.setup`
-- Start the server with `just up`
+Then you can start the servers with `just up`
 
 All mix commands can be run by prefixing them with `just run`.
 
