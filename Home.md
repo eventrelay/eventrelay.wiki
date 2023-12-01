@@ -65,3 +65,7 @@ status will be considered a failure to acknowledge receiving the event and the e
 to the webhook retry configuration. By default up to 20 attempts will be made before it is marked as undeliverable.
 ~~Webhooks are also processed in order per topic per destination so if EventRelay gets something other than a 2xx response
 it will pause sending events for that topic/destination to preserve the order.~~
+
+## GRPC API
+
+See the [wiki](https://github.com/eventrelay/eventrelay/wiki/GRPC) for more about the GRPC API.
