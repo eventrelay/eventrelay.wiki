@@ -38,6 +38,8 @@ Other useful `just` commands:
 
 You can get a list of all the `just` commands by simply running `just` in your terminal.
 
+Feel free to [submit a PR](https://github.com/eventrelay/eventrelay/pulls) if there are any common development commands that are not already in the `jultfile`.
+
 If you did not install `just` then you will need to run all your commands the standard docker compose way.
 
 - `docker compose up -d` - to run the servers
