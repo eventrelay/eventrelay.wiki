@@ -76,10 +76,10 @@ grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay
 grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "users", "offset": 0, "batch_size": 10}' localhost:50051 eventrelay.Events.PullEvents
 ```
 
-### Pull Events (w/ filter and cast_as)
+### Pull Events with query string
 
 ```
-grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "carts", "offset": 0, "batch_size": 10, "filters": [{"field_path": "data.cart.total", "comparison": ">", "value": "10", "cast_as": "INTEGER"}]}' localhost:50051 eventrelay.Events.PullEvents
+grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"topic": "carts", "offset": 0, "batch_size": 10, "query": "data.cart.total > 10"}' localhost:50051 eventrelay.Events.PullEvents
 ```
 
 ### Pull Queued Events (useful for worker queues)
