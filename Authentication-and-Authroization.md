@@ -15,10 +15,10 @@ The GRPC API uses both TLS authentication and API Key/Token based authentication
 
 To configure the TLS authentication for the GRPC API you will need to set 4 ENV vars. Below contains instructions on how to generate the certificates and private keys. If you are running EventRelay locally with the docker compose setup you will not need to generate any certificates or keys since they are already set for you in the [docker-compose.yml](https://github.com/eventrelay/eventrelay/blob/main/docker-compose.yml). Please do not use the certificates and keys in the docker-compose.yml in production. 
 
-`ER_CA_CRT` - certificate authority certificate
-`ER_CA_KEY` - certificate authority private key
-`ER_GRPC_SERVER_CRT` - server certificate
-`ER_GRPC_SERVER_KEY` - server private key 
+- `ER_CA_CRT` - certificate authority certificate
+- `ER_CA_KEY` - certificate authority private key
+- `ER_GRPC_SERVER_CRT` - server certificate
+- `ER_GRPC_SERVER_KEY` - server private key 
 
 ### Generate a Certificate Authority
 
