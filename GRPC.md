@@ -23,11 +23,12 @@ ghz --rps 10000 --total 20000 --insecure --proto event_relay.proto --call eventr
 
 ## Examples for `grpcurl`
 
-If you have the [TLS authentication](https://github.com/eventrelay/eventrelay/wiki/Authentication-and-Authorization#grpc-tls-authentication) setup for EventRelay you will need to add the following to any of the `grpcurl` commands to authenticate properly:
+If you have the [TLS authentication](https://github.com/eventrelay/eventrelay/wiki/Authentication-and-Authorization#grpc-tls-authentication) setup for EventRelay you will need to add the following flags to any of the `grpcurl` commands to authenticate properly:
 
 ```
 -key /path/to/api_key_keyfile.pem -cert /path/to/api_key_certfile.pem -cacert /path/to/cacertfile.pem
 ```
+And remove the `-plaintext` flag.
 
 ### Get a list of topics
 
