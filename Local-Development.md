@@ -113,6 +113,8 @@ Install Node
 
 Clone the repo `git clone git@github.com:eventrelay/eventrelay.git` and `cd eventrelay` into the root of the repo.
 
+You will need to [generate](https://github.com/eventrelay/eventrelay/wiki/Authentication-and-Authorization#configuration) some TLS certificates and keys for authentication.
+
 You will need to set the following ENV vars in your shell:
 
 ```
