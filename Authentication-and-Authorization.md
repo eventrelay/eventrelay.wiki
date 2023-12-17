@@ -11,7 +11,7 @@ A consumer api key is allowed to consume/pull events for subscriptions that are 
 
 The GRPC API uses both TLS authentication and API Key/Token based authentication. The TLS authentication requires a certificate and key for each client, a certificate and key for the server and a certificate authority. 
 
-TLS authentication can be disabled by setting `ER_USE_GRPC_TLS=FALSE`.
+TLS authentication can be disabled by setting `export ER_USE_GRPC_TLS=FALSE` in your shell.
 
 ### Configuration
 
