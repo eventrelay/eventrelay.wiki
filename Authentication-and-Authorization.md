@@ -11,6 +11,8 @@ A consumer api key is allowed to consume/pull events for subscriptions that are 
 
 The GRPC API uses both TLS authentication and API Key/Token based authentication. The TLS authentication requires a certificate and key for each client, a certificate and key for the server and a certificate authority. 
 
+TLS authentication can be disabled by setting `ER_USE_GRPC_TLS=FALSE`.
+
 ### Configuration
 
 To configure the TLS authentication for the GRPC API you will need to set 4 ENV vars. Below contains instructions on how to generate the certificates and private keys. If you are running EventRelay locally with the docker compose setup you will not need to generate any certificates or keys since they are already set for you in the [docker-compose.yml](https://github.com/eventrelay/eventrelay/blob/main/docker-compose.yml). Please do not use the certificates and keys in the docker-compose.yml in production. 
