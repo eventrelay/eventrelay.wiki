@@ -1,5 +1,6 @@
 A good place to start is our [Getting Started](https://github.com/eventrelay/eventrelay/wiki/Getting-Started) guide.
 
+
 ## Core Concepts
 
 ### Events
@@ -38,6 +39,13 @@ Read more about [subscriptions](https://github.com/eventrelay/eventrelay/wiki/Su
 Metrics are ways of deriving aggregate data about the events that are stored in EventRelay.
 
 Read more about [metrics](https://github.com/eventrelay/eventrelay/wiki/Metrics)
+
+### Pruners
+
+Pruners delete events in a given topic based on the configuration you specify.
+
+Read more about [pruners](https://github.com/eventrelay/eventrelay/wiki/Pruners)
+
 
 ### API Keys
 
