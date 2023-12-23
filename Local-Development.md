@@ -10,6 +10,8 @@ You will need [docker](https://docs.docker.com/engine/install/) installed.
 
 You will also need [docker compose](https://docs.docker.com/compose/install/) installed.
 
+If you'd like to use Redis as the [Hammer](https://github.com/ExHammer/hammer-backend-redis/tree/master) rate limiter backend, be sure to uncomment the Redis and Hammer related variables in the Docker Compose file.
+
 ### Optional installs (but highly recommended)
 
 [just](https://github.com/casey/just#installation) - like make but in Rust
@@ -61,9 +63,11 @@ Checkout the [Up and Running](https://github.com/eventrelay/eventrelay/wiki/Up-a
 
 EventRelay expects a `postgres` user with the password of `postgres` running on `localhost`. This user should have the privileges to create databases. The instructions below will end up with you creating a development database names `event_relay_dev`.
 
-#### Redis
+#### Redis (Optional)
 
 [Install on Mac](https://redis.io/docs/install/install-redis/install-redis-on-mac-os/) | [Install on Windows](https://redis.io/docs/install/install-redis/install-redis-on-windows/) | [Install on Linux](https://redis.io/docs/install/install-redis/install-redis-on-linux/)
+
+If you'd like to use Redis as the [Hammer](https://github.com/ExHammer/hammer-backend-redis/tree/master) rate limiter backend, be sure to set this ENV variable: `export ER_HAMMER_BACKEND="redis"`
 
 #### Languages
 
