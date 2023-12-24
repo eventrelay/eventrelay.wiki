@@ -16,17 +16,23 @@ The query filter option on destinations allows you to selectively subscription t
 
 Query topic level event fields:
 
-`name == 'user.created'` 
+```
+name == 'user.created'
+```
 
 Matches event name `{"name": "user.created"}`
 
-`source == 'server.a'` 
+```
+source == 'server.a'`
+```
 
 Matches event data `{"source": "server.a"}`
 
 Query into the event data field:
 
-`data.user.type == 'admin'` 
+```
+data.user.type == 'admin'
+```
 
 Matches event data `{"data": {"user": {"type": "admin"}}}`
 
