@@ -44,7 +44,7 @@ name == 'user.updated' AND (data.user.organization_id == "123" OR (data.user.dep
 
 ### Support Comparison Operators
 
-`==`, `!=`, `<`, `<=`, `>`, `=>`, `in`
+`==`, `!=`, `<`, `<=`, `>`, `>=`, `in`
 
 ### Support Logical Operators
 
