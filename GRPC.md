@@ -103,44 +103,44 @@ grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay
 
 ### Pull Queued Events (useful for worker queues)
 
-Once an event has been pulled through the API for a subscription it will be locked and can't be pulled again until it is unlocked. Only one pull queued events request per subscription is will be processed at a time. If you make multiple simultaneous requests they will be queued and fulfilled in the order they were received to ensure the locking mechanism functions as expected. 
+Once an event has been pulled through the API for a destination it will be locked and can't be pulled again until it is unlocked. Only one pull queued events request per destination is will be processed at a time. If you make multiple simultaneous requests they will be queued and fulfilled in the order they were received to ensure the locking mechanism functions as expected. 
 
 ```
-grpcurl -H "Authorization: Bearer {api_key_token}"  -plaintext -proto event_relay.proto -d '{"subscription_id": "cf3f165d-1c05-45e5-813b-e527a7582d9d", "batch_size": 10}' localhost:50051 eventrelay.Events.PullQueuedEvents
+grpcurl -H "Authorization: Bearer {api_key_token}"  -plaintext -proto event_relay.proto -d '{"destination_id": "cf3f165d-1c05-45e5-813b-e527a7582d9d", "batch_size": 10}' localhost:50051 eventrelay.Events.PullQueuedEvents
 ```
 
-### Create a subscription
+### Create a destination
 
 ```
-grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"subscription": {"name": "events4life", "topic_name": "users", "topic_identifier": "123", "config": {"endpoint_url": "https://example.com/webhooks/users"}, "push": true, "subscription_type": "websocket"}}' localhost:50051 eventrelay.Subscriptions.CreateSubscription
+grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"destination": {"name": "events4life", "topic_name": "users", "topic_identifier": "123", "config": {"endpoint_url": "https://example.com/webhooks/users"}, "push": true, "destination_type": "websocket"}}' localhost:50051 eventrelay.Destinations.CreateDestination
 ```
 
 ```
-### grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"subscription": {"name": "events4life", "topic_name": "users", "config": {}, "push": true, "subscription_type": "websocket"}}' localhost:50051 eventrelay.Subscriptions.CreateSubscription
+### grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"destination": {"name": "events4life", "topic_name": "users", "config": {}, "push": true, "destination_type": "websocket"}}' localhost:50051 eventrelay.Destinations.CreateDestination
 ```
 
-### List Subscriptions
+### List Destinations
 
 ```
-grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"page": 1, "pageSize": 100}' --rpc-header "Authorization: Bearer VWgwZFVZVVZDUnp4RjE1TDZqV21DWlQyMl9wVnBmZkZkb190ckotXzhWOjY4RmdvV2R3WGRqY3NPRnNWTGw2LUgtZzlUaW45SVRuejNVdWVlWXRtOVp0QVBZN3picVhETWE4NFUxWlVsQkg=" localhost:50051 eventrelay.Subscriptions.ListSubscriptions
+grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"page": 1, "pageSize": 100}' --rpc-header "Authorization: Bearer VWgwZFVZVVZDUnp4RjE1TDZqV21DWlQyMl9wVnBmZkZkb190ckotXzhWOjY4RmdvV2R3WGRqY3NPRnNWTGw2LUgtZzlUaW45SVRuejNVdWVlWXRtOVp0QVBZN3picVhETWE4NFUxWlVsQkg=" localhost:50051 eventrelay.Destinations.ListDestinations
 ```
 
-### Create webhook subscription
+### Create webhook destination
 
 ```
-grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"subscription": {"name": "events4life_webhook", "topic_name": "users", "config": {"endpoint_url": "http://localhost:5006/webhook"}, "push": true, "subscription_type": "webhook"}}' localhost:50051 eventrelay.Subscriptions.CreateSubscription
+grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"destination": {"name": "events4life_webhook", "topic_name": "users", "config": {"endpoint_url": "http://localhost:5006/webhook"}, "push": true, "destination_type": "webhook"}}' localhost:50051 eventrelay.Destinations.CreateDestination
 ```
 
-### Delete a subscription
+### Delete a destination
 
 ```
-grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"id": "93132ce1-7e76-4439-956b-6001a1d43c32"}' localhost:50051 eventrelay.Subscriptions.DeleteSubscription
+grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"id": "93132ce1-7e76-4439-956b-6001a1d43c32"}' localhost:50051 eventrelay.Destinations.DeleteDestination
 ```
 
-### List subscriptions
+### List destinations
 
 ```
-grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"page": 1, "page_size": 100}' localhost:50051 eventrelay.Subscriptions.ListSubscriptions
+grpcurl -H "Authorization: Bearer {api_key_token}" -plaintext -proto event_relay.proto -d '{"page": 1, "page_size": 100}' localhost:50051 eventrelay.Destinations.ListDestinations
 ```
 
 ### Create ApiKey
