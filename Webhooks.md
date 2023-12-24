@@ -7,7 +7,7 @@ More to come soon.
 
 ### Signature Validation
 
-Each webhook request that EventRelay sends includes a `X-Event-Relay-Signature` header that includes a signature. That signature is calculated by hashing the body of the request with a signing secret associated with the [Subscription](https://github.com/eventrelay/eventrelay/wiki/Destinations) that the webhook is for.
+Each webhook request that EventRelay sends includes a `X-Event-Relay-Signature` header that includes a signature. That signature is calculated by hashing the body of the request with a signing secret associated with the [Destination](https://github.com/eventrelay/eventrelay/wiki/Destinations) that the webhook is for.
 
 This is how it is created in Elixir:
 
