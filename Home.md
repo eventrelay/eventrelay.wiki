@@ -28,11 +28,11 @@ A topic name can only be a max of 50 characters.
 
 Read more about [topics](https://github.com/eventrelay/eventrelay/wiki/Topics)
 
-### Subscriptions
+### Destinations
 
-In EventRelay subscriptions define who and how events can be consumed by external clients. There are a few different types of subscriptions: API, webhook, websocket, and S3.
+In EventRelay destinations define who and how events can be consumed by external clients. There are a few different types of destinations: API, webhook, websocket, and S3.
 
-Read more about [subscriptions](https://github.com/eventrelay/eventrelay/wiki/Subscriptions)
+Read more about [destinations](https://github.com/eventrelay/eventrelay/wiki/Destinations)
 
 ### Metrics
 
