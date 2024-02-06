@@ -28,6 +28,10 @@ A topic name can only be a max of 50 characters.
 
 Read more about [topics](https://github.com/eventrelay/eventrelay/wiki/Topics)
 
+### Sources
+
+Read more about [sources](https://github.com/eventrelay/eventrelay/wiki/Sources)
+
 ### Destinations
 
 In EventRelay destinations define who and how events can be consumed by external clients. There are a few different types of destinations: API, webhook, websocket, and S3.
