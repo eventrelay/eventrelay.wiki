@@ -40,4 +40,4 @@ name == 'user.updated' AND (data.user.organization_id == "123" OR (data.user.dep
 
 `AND` and `OR`
 
-Learn more: [predicated](https://github.com/themusicman/predicated])
+Learn more: [predicated](https://github.com/themusicman/predicated)
